@@ -10,7 +10,6 @@ class ImageView:
         self.canvas = tk.Canvas(root)
         self.canvas.pack()
 
-        # Botões
         btn_load = tk.Button(root, text="Carregar Imagem", command=self.controller.load_image)
         btn_load.pack()
 
@@ -22,6 +21,9 @@ class ImageView:
 
         btn_segment = tk.Button(root, text="Segmentar Imagem", command=self.controller.segment_image)
         btn_segment.pack(side=tk.LEFT)
+        
+        btn_refine = tk.Button(root, text="Refinar Imagem", command=self.controller.refine_image)
+        btn_refine.pack(side=tk.LEFT)
 
         self.canvas.bind("<Button-1>", self.controller.on_click)
 
@@ -37,5 +39,3 @@ class ImageView:
 
     def show_warning(self, title, msg):
         messagebox.showwarning(title, msg)
-
-
